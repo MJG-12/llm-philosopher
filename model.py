@@ -44,7 +44,7 @@ class MultiHeadAttention(nn.Module):
         self.query = nn.Linear(d_in, d_out, bias=qkv_bias)
         self.key = nn.Linear(d_in, d_out, bias=qkv_bias)
         self.value = nn.Linear(d_in, d_out, bias=qkv_bias)
-        self.out_proj = nn.Linear(d_out, d_out, bias=False)
+        self.out_proj = nn.Linear(d_out, d_out, bias=True)
         self.dropout = nn.Dropout(dropout_rate)
         self.register_buffer(
             "mask",
@@ -182,5 +182,3 @@ class GPTModel(nn.Module):
         x = self.final_norm(x)
         logits = self.out_head(x)
         return logits
-
-    

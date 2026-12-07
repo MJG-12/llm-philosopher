@@ -4,9 +4,7 @@ import tiktoken
 import torch
 from torch.utils.data import Dataset, DataLoader
 from pathlib import Path
-
-
-FILE_PATH = "data/the-verdict.txt"
+from config import FILE_PATH
 
 
 def download_data(file_path):
@@ -23,7 +21,7 @@ def read_data(file_path):
     return raw_text
 
 
-class SimpleTokenizerV2:
+class SimpleTokenizer:
     def __init__(self, vocab_source):
         self.token_to_id = self._create_vocabulary(vocab_source)
         self.id_to_token = {integer:token for token, integer in self.token_to_id.items()}
@@ -55,7 +53,7 @@ class SimpleTokenizerV2:
         return vocab
 
 
-class GPTDatasetV1(Dataset):
+class GPTDataset(Dataset):
     def __init__(self, txt, tokenizer, max_length, stride):
         self.input_ids = []
         self.target_ids = []
@@ -74,12 +72,12 @@ class GPTDatasetV1(Dataset):
         return self.input_ids[idx], self.target_ids[idx]
 
 
-def create_dataloader_v1(txt, batch_size=4, max_length=256,
+def create_dataloader(txt, batch_size=4, max_length=256,
                          stride=128, shuffle=True, drop_last=True,
                          num_workers=0):
-
+    
     tokenizer = tiktoken.get_encoding("gpt2")
-    dataset = GPTDatasetV1(txt, tokenizer, max_length, stride)
+    dataset = GPTDataset(txt, tokenizer, max_length, stride)
     dataloader = DataLoader(
         dataset,
         batch_size=batch_size,
@@ -89,27 +87,3 @@ def create_dataloader_v1(txt, batch_size=4, max_length=256,
         )
     
     return dataloader
-
-
-# download_data(FILE_PATH)
-# raw_text =  read_data(FILE_PATH)
-
-# max_length = 4 
-# dataloader = create_dataloader_v1(raw_text, batch_size=8, max_length=max_length,
-#                          stride=max_length, shuffle=False)
-
-# data_iter = iter(dataloader)
-# inputs, targets = next(data_iter)
-
-
-# vocab_size = 50257
-# output_dim = 256
-# token_embedding_layer = torch.nn.Embedding(vocab_size, output_dim)
-
-# token_embeddings = token_embedding_layer(inputs)
-
-# context_length = max_length
-# pos_embedding_layer = torch.nn.Embedding(context_length, output_dim)
-# pos_embeddings = pos_embedding_layer(torch.arange(context_length))
-
-# embeddings = token_embeddings + pos_embeddings
