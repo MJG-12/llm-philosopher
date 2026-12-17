@@ -1,7 +1,20 @@
 .venv/
+*.egg-info/
+/build/
+/dist/
 __pycache__/
 .ipynb_checkpoints/
 /data/
+gutenberg/
+/gutenberg_preprocessed/
+/gpt2/
+/instruction-data.json
+/sms_spam_collection/
+/sms_spam_collection.zip
 checkpoints/
 *.pth
 *.pt
+
+# Files created by shell redirection
+/=2.15.0
+/=4.66

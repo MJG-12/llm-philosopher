@@ -4,7 +4,6 @@ import tiktoken
 import torch
 from torch.utils.data import Dataset, DataLoader
 from pathlib import Path
-from config import FILE_PATH
 
 
 def download_data(file_path):
