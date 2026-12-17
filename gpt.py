@@ -114,7 +114,6 @@ class TransformerBlock(nn.Module):
 
         return out + x
 
-
 class LayerNorm(nn.Module):
     def __init__(self, emb_dim):
         super().__init__()
@@ -127,7 +126,7 @@ class LayerNorm(nn.Module):
         var = x.var(dim=-1, keepdim=True, unbiased=False)
         x = (x - mean) / torch.sqrt(var + self.eps)
         return x * self.scale + self.shift
-
+    
 
 class GELU(nn.Module):
     def __init__(self):
@@ -158,6 +157,7 @@ class FeedForward(nn.Module):
 class GPTModel(nn.Module):
     def __init__(self, cfg):
         super().__init__()
+        self.cfg = cfg
         self.tok_embeddings = nn.Embedding(cfg["vocab_size"], cfg["emb_dim"])
         self.pos_embeddings = nn.Embedding(cfg["context_length"], cfg["emb_dim"])
         self.embedding_dropout = nn.Dropout(cfg["emb_drop_rate"])
@@ -169,7 +169,8 @@ class GPTModel(nn.Module):
         self.out_head = nn.Linear(
             cfg["emb_dim"], cfg["vocab_size"], bias=False
             )
-        
+
+
     def forward(self, input_ids):
         batch_size, seq_length = input_ids.shape
         tok_embeddings = self.tok_embeddings(input_ids)
